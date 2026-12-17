@@ -5,13 +5,21 @@ from cars.models import Car
 
 def home(request):
     teams = Team.objects.all()
-    featured_cars = Car.objects.filter(is_featured=True)
-    all_cars = Car.objects.order_by('created_date')
+    featured_cars = Car.objects.order_by('-created_date').filter(is_featured=True)
+    all_cars = Car.objects.order_by('-created_date')
+    all_models = all_cars.order_by('model').values_list('model', flat=True).distinct()
+    all_cities = all_cars.order_by('city').values_list('city', flat=True).distinct()
+    all_years = all_cars.order_by('year').values_list('year', flat=True).distinct()
+    all_body_style = all_cars.order_by('body_style').values_list('body_style', flat=True).distinct()
 
     data = {
     'teams': teams,
     'featured_cars': featured_cars,
     'all_cars': all_cars,
+    'all_models': all_models,
+    'all_cities': all_cities,
+    'all_years': all_years,
+    'all_body_style': all_body_style,
     }
     return render(request, 'pages/home.html', data)
 

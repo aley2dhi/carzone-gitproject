@@ -479,3 +479,10 @@ $(function () {
         }
     }).trigger("resize");
 })(jQuery);
+
+$('.msg-alert').each(function(index) {
+  var message = $(this);
+  setTimeout(function() {
+    message.fadeOut('slow');
+  }, 4000 + (index * 1500));
+});

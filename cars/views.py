@@ -63,8 +63,9 @@ def search(request):
         if body_style:
             cars = cars.filter(body_style__iexact=body_style)
 
-    min_price = request.GET['min_price']
-    max_price = request.GET['max_price']
+    min_price = request.GET.get('min_price', 0)
+    max_price = request.GET.get('max_price', 150000)
+
     cars = cars.filter(price__gte=min_price, price__lte=max_price)
 
     data = {

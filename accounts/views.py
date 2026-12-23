@@ -72,8 +72,7 @@ def logout(request):
 def dashboard(request):
     car_ids = Contact.objects.filter(user_id=request.user.id).values_list('car_id', flat=True)
     user_inquiries = Car.objects.filter(id__in=car_ids).only('id', 'car_title', 'city', 'price')
-    print(user_inquiries)
-
+    
     data = {
         'user_inquiries': user_inquiries,
     }

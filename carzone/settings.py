@@ -28,11 +28,11 @@ environ.Env.read_env(os.path.join(BASE_DIR, '.env'))
 SECRET_KEY = '$_%3jpug-u)t23_@4oqt33=nkt07xxb0v=g4xex^fk&2stl1!h'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ['carzone-gitproject.onrender.com', '*']
 
-# CSRF_TRUSTED_ORIGINS = ['https://carzone-gitproject.onrender.com']
+CSRF_TRUSTED_ORIGINS = ['https://carzone-gitproject.onrender.com']
 
 LOGIN_REDIRECT_URL = 'dashboard'
 SOCIALACCOUNT_LOGIN_ON_GET = True

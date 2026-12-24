@@ -28,7 +28,7 @@ environ.Env.read_env(os.path.join(BASE_DIR, '.env'))
 SECRET_KEY = '$_%3jpug-u)t23_@4oqt33=nkt07xxb0v=g4xex^fk&2stl1!h'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ['carzone-gitproject.onrender.com', '*']
 

@@ -4,10 +4,12 @@ from contacts.models import Contact
 from django.contrib.auth.models import User
 from django.contrib import messages, auth
 from django.contrib.auth.decorators import login_required
+from django.conf import settings
 
 # Create your views here.
 
 def login(request):
+    print(settings.SECRET_KEY)
     if request.method == 'POST':
         email = request.POST.get('email', '').strip()
         password = request.POST.get('password', '')
@@ -72,7 +74,7 @@ def logout(request):
 def dashboard(request):
     car_ids = Contact.objects.filter(user_id=request.user.id).values_list('car_id', flat=True)
     user_inquiries = Car.objects.filter(id__in=car_ids).only('id', 'car_title', 'city', 'price')
-    
+
     data = {
         'user_inquiries': user_inquiries,
     }

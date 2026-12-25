@@ -37,9 +37,9 @@
                           </a>
                       </div>
                       <h3>Sign into your account</h3>
-                      {% if user.is_authenticated %}
+
                         {% include 'includes/messages.html' %}
-                      {% endif %}
+                      
                       <form action="{% url 'login' %}" method="POST">
                         {% csrf_token %}
                           <div class="form-group form-box">

@@ -2,9 +2,13 @@ from django.shortcuts import render, redirect
 from . models import Contact
 from django.contrib import messages
 from django.core.mail import send_mail
+import resend
 from django.contrib.auth.models import User
+import logging
+from django.conf import settings
 
 # Create your views here.
+logger = logging.getLogger(__name__)
 
 def inquiry(request):
     if request.method == 'POST':
@@ -33,13 +37,30 @@ def inquiry(request):
 
         admin_info = User.objects.get(is_superuser=True)
         admin_email = admin_info.email
-        send_mail(
-            "New Car inquiry",
-            "You have a new inquiry for the car " + car_title + ". Please login to your admin panel for more info.",
-            "aleyadhi@gmail.com",
-            [admin_email],
-            fail_silently=False,
-        )
+        # send_mail(
+        #     "New Car inquiry",
+        #     "You have a new inquiry for the car " + car_title + ". Please login to your admin panel for more info.",
+        #     "aleyadhi@gmail.com",
+        #     [admin_email],
+        #     fail_silently=False,
+        # )
+
+        resend.api_key = settings.RESEND_API_KEY
+        try:
+            resend.Emails.send({
+                "from": "onboarding@resend.dev",
+                "to": [admin_email],
+                "subject": f"New Car inquiry: {car_title}",
+                "html": (
+                    f"<p>New inquiry for <strong>{car_title}</strong></p>"
+                    f"<p>Name: {first_name} {last_name}<br>"
+                    f"Email: {email}<br>"
+                    f"Phone: {phone}<br>"
+                    f"Message: {message}</p>"
+                ),
+            })
+        except Exception:
+            logger.exception("Resend inquiry notification failed")
 
         contact.save()
         messages.success(request, 'Your request has been submitted, we will get back to you shortly.')

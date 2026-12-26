@@ -4,9 +4,13 @@ from cars.models import Car
 from django.core.mail import send_mail
 from django.contrib.auth.models import User
 from django.contrib import messages
+import resend
+import logging
+from django.conf import settings
 
 
 # Create your views here.
+logger = logging.getLogger(__name__)
 
 def home(request):
     teams = Team.objects.all()
@@ -52,13 +56,29 @@ def contact(request):
         admin_info = User.objects.get(is_superuser=True)
         admin_email = admin_info.email
 
-        send_mail(
-            email_subject,
-            message_body,
-            "aleyadhi@gmail.com",
-            [admin_email],
-            fail_silently=False,
-        )
+        # send_mail(
+        #     email_subject,
+        #     message_body,
+        #     "aleyadhi@gmail.com",
+        #     [admin_email],
+        #     fail_silently=False,
+        # )
+
+        resend.api_key = settings.RESEND_API_KEY
+        try:
+            resend.Emails.send({
+                "from": "onboarding@resend.dev",
+                "to": [admin_email],
+                "subject": email_subject,
+                "html": (
+                    f"<p style='font-size: 36px;' >Name: {name}<br>"
+                    f"Email: {email}<br>"
+                    f"Phone: {phone}<br>"
+                    f"Message: {message}</p>"
+                ),
+            })
+        except Exception:
+            logger.exception("Resend inquiry notification failed")
 
         messages.success(request, 'Thank you for contacting us. We will get back to you shortly.')
         return redirect('contact')
